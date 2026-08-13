@@ -1,0 +1,186 @@
+/* Shared resume stylesheet — Aadarsh Gupta
+   Print target: US Letter, 0.5in margins, single page.
+   ATS notes: real text only, no multi-column flow, no icon fonts,
+   standard section headings, hyperlinks carry visible text. */
+
+@page {
+  size: Letter;
+  margin: 0.38in 0.5in;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: "Charter", "Bitstream Charter", "Georgia", "Times New Roman", serif;
+  font-size: 8.75pt;
+  line-height: 1.235;
+  color: #14181f;
+  background: #fff;
+  max-width: 7.5in;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* ---------- Header ---------- */
+
+header { text-align: center; margin-bottom: 7pt; }
+
+h1 {
+  font-size: 19.5pt;
+  font-weight: 700;
+  letter-spacing: 0.4pt;
+  line-height: 1.05;
+  margin-bottom: 1.5pt;
+}
+
+.tagline {
+  font-size: 9.3pt;
+  font-style: italic;
+  color: #3d4654;
+  margin-bottom: 3pt;
+}
+
+.contact {
+  font-size: 8.9pt;
+  color: #1c222b;
+  line-height: 1.45;
+}
+
+.contact a { color: #14181f; text-decoration: none; border-bottom: 0.4pt solid #9aa4b2; }
+.contact .sep { color: #9aa4b2; padding: 0 3.5pt; }
+
+/* ---------- Sections ---------- */
+
+section { margin-top: 5.5pt; }
+
+h2 {
+  font-size: 9.7pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.1pt;
+  border-bottom: 1pt solid #14181f;
+  padding-bottom: 1.5pt;
+  margin-bottom: 4pt;
+}
+
+/* ---------- Entries ---------- */
+
+.entry { margin-bottom: 4.6pt; page-break-inside: avoid; }
+.entry:last-child { margin-bottom: 0; }
+
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10pt;
+}
+
+.entry-title { font-weight: 700; font-size: 10pt; }
+.entry-title .role { font-weight: 400; font-style: italic; }
+
+.entry-meta {
+  font-size: 8.7pt;
+  color: #3d4654;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10pt;
+  font-size: 9pt;
+  font-style: italic;
+  color: #2b323d;
+  margin-top: 0.5pt;
+}
+
+.entry-sub .right { font-style: normal; font-size: 8.7pt; color: #3d4654; white-space: nowrap; }
+
+/* Project stack line */
+.stack {
+  font-size: 8.6pt;
+  color: #46505f;
+  font-style: italic;
+  margin-top: 0.5pt;
+}
+
+/* ---------- Bullets ---------- */
+
+ul { list-style: none; margin-top: 2pt; }
+
+li {
+  position: relative;
+  padding-left: 9.5pt;
+  margin-bottom: 1.2pt;
+  text-align: justify;
+  hyphens: none;
+}
+
+li::before {
+  content: "\2022";
+  position: absolute;
+  left: 1.5pt;
+  top: -0.3pt;
+  color: #5b6675;
+  font-size: 10pt;
+}
+
+li:last-child { margin-bottom: 0; }
+
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* Inline monospace for identifiers/metrics */
+code {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 8.4pt;
+  background: #f1f3f6;
+  padding: 0 1.8pt;
+  border-radius: 1.5pt;
+}
+
+a { color: inherit; }
+
+/* Trailing roll-up line — a hairline separates it from the entry above,
+   so it does not read as that entry's last bullet. */
+.also {
+  margin-top: 4pt;
+  padding-top: 3.2pt;
+  border-top: 0.5pt solid #c6ccd4;
+}
+
+/* ---------- Skills block ---------- */
+
+.skills { font-size: 9.4pt; }
+.skills div { margin-bottom: 1.8pt; }
+.skills div:last-child { margin-bottom: 0; }
+.skills .label { font-weight: 700; }
+
+/* ---------- Compact two-item rows (awards / extras) ---------- */
+
+.inline-list { font-size: 9.4pt; }
+.inline-list li { margin-bottom: 1.6pt; }
+
+/* ---------- Link chips under project titles ---------- */
+
+.links { font-size: 8.5pt; color: #46505f; white-space: nowrap; }
+.links a { text-decoration: none; border-bottom: 0.4pt solid #9aa4b2; }
+
+/* ---------- Screen-only preview framing ---------- */
+
+@media screen {
+  body {
+    padding: 0.5in;
+    margin: 24px auto;
+    box-shadow: 0 2px 18px rgba(0, 0, 0, 0.14);
+    max-width: 8.5in;
+  }
+  html { background: #e8eaee; }
+}

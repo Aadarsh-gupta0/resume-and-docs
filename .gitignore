@@ -1,0 +1,10 @@
+# Application-ready PDFs carrying the full contact line (phone number).
+# These are what you actually send to employers. Never publish them.
+resumes/private/
+resumes/contact.local
+
+# The previous resume, kept locally as source material. Contains a phone number.
+/AadarshGupta_Resume.pdf*
+
+.DS_Store
+.claude/

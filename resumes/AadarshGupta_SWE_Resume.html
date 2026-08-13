@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aadarsh Gupta — Software Engineering Resume</title>
+<link rel="stylesheet" href="resume.css">
+</head>
+<body>
+
+<header>
+  <h1>Aadarsh Gupta</h1>
+  <div class="tagline">Software Engineer &middot; Backend Systems, Mobile &amp; Full-Stack</div>
+  <div class="contact">
+    Bhubaneswar, Odisha, India<!--PHONE-->
+    <span class="sep">|</span><a href="mailto:aadarshgupta.ag2007@gmail.com">aadarshgupta.ag2007@gmail.com</a><br>
+    <a href="https://github.com/Aadarsh-gupta0">github.com/Aadarsh-gupta0</a>
+    <span class="sep">|</span><a href="https://www.linkedin.com/in/aadarshgupta01">linkedin.com/in/aadarshgupta01</a>
+    <span class="sep">|</span><a href="https://www.codechef.com/users/aadarsh_gupta0">codechef.com/users/aadarsh_gupta0</a>
+  </div>
+</header>
+
+<section>
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">Kalinga Institute of Industrial Technology (KIIT)</span>
+      <span class="entry-meta">2024 &ndash; 2028</span>
+    </div>
+    <div class="entry-sub">
+      <span>B.Tech, Computer Science and Engineering</span>
+      <span class="right">Bhubaneswar, Odisha</span>
+    </div>
+    <ul>
+      <li><strong>Coursework:</strong> Data Structures &amp; Algorithms, Operating Systems, DBMS, Computer Networks, Software Engineering, OOP (Java), Machine Learning, AI.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <div><span class="label">Languages:</span> Python, Java, JavaScript, TypeScript, Dart, Swift, Kotlin, C, SQL, HTML/CSS</div>
+    <div><span class="label">Backend &amp; Data:</span> FastAPI, Flask, Node.js, Express, REST API design, <code>asyncio</code>, SQLite, MongoDB, PostgreSQL, ChromaDB, APNs</div>
+    <div><span class="label">Frontend &amp; Mobile:</span> React, Next.js, Flutter (Riverpod, Material 3), SwiftUI, Tailwind CSS, Vite</div>
+    <div><span class="label">ML &amp; Tooling:</span> TensorFlow, MediaPipe, LangChain, RAG, transfer learning; Git, pytest, ESLint/Prettier, Vercel, Render, Xcode, Figma</div>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">JobPulse &mdash; Job Alert Aggregation Platform</span>
+      <span class="entry-meta">2026</span>
+    </div>
+    <div class="stack">Python, FastAPI, asyncio, SQLite, SwiftUI (iOS 17+), APNs &middot; <span class="links"><a href="https://github.com/Aadarsh-gupta0/JobPulse">github.com/Aadarsh-gupta0/JobPulse</a></span></div>
+    <ul>
+      <li>Built an end-to-end alerting system &mdash; <code>scrape &rarr; normalise &rarr; dedupe &rarr; score &rarr; notify</code> &mdash; spanning <strong>8 job-board sources</strong>, a FastAPI service, and a native SwiftUI client with push delivery.</li>
+      <li>Eliminated cross-board duplicates by fingerprinting on <strong>content rather than URL</strong> (SHA-256 over company, normalised title, location), stripping board-specific title decoration so one role listed on three boards notifies once.</li>
+      <li>Designed an <strong>explainable ranking engine</strong> &mdash; weighted-term scoring with 3&times; title field weighting, anchor gates and hard negatives &mdash; persisting the terms each match hit to power an in-app &ldquo;why you're seeing this&rdquo; rationale.</li>
+      <li>Ran sources concurrently via <code>asyncio.gather</code> behind a client enforcing <strong>per-host pacing, retry-with-backoff, and robots.txt checks</strong>, and guaranteed at-most-once delivery with a unique <code>(device_id, job_id)</code> constraint, per-run caps, and device-timezone quiet hours.</li>
+      <li>Kept parsers testable by splitting pure <code>parse()</code> from networked <code>fetch()</code> against recorded fixtures, so upstream schema drift fails a test rather than emptying the feed.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">Insta_killer &mdash; Cross-Platform Screen-Time Enforcement</span>
+      <span class="entry-meta">2026</span>
+    </div>
+    <div class="stack">Swift (FamilyControls, DeviceActivity), Kotlin (AccessibilityService), SQLite WAL, Dart domain layer &middot; <span class="links"><a href="https://github.com/Aadarsh-gupta0/Insta_killer">github.com/Aadarsh-gupta0/Insta_killer</a></span></div>
+    <ul>
+      <li>Authored an <strong>SRS, a 10-entry architecture decision log, and a limitations spec</strong> before implementation, then wrote native feasibility spikes for both platforms <em>(on-device validation pending)</em>.</li>
+      <li>Chose <strong>SQLite in WAL mode</strong> over shared <code>UserDefaults</code> for the event log, having found four processes append concurrently and read-modify-write loses events; kept policy in a platform-free Dart layer and made extensions <strong>fail closed</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">Indore Pathfinder &mdash; Transit Route Optimisation</span>
+      <span class="entry-meta">2025</span>
+    </div>
+    <div class="stack">React, Node.js, Express, MongoDB</div>
+    <ul>
+      <li>Implemented <strong>Dijkstra's algorithm</strong> over a station graph with switchable edge weights, returning the shortest-distance or lowest-fare route; exposed a 5-endpoint REST API for station/connection CRUD plus route computation, rendered client-side as an interactive graph.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">Kinesis &mdash; Multi-Modal Early Autism Screening</span>
+      <span class="entry-meta">2025</span>
+    </div>
+    <div class="stack">Python, TensorFlow, MediaPipe, LangChain, ChromaDB, Flask, React &middot; <span class="links">Team project, E-Summit</span></div>
+    <ul>
+      <li>Built the pipeline extracting <strong>MediaPipe pose keypoints</strong> from video into a transfer-learned TensorFlow classifier, and a <strong>RAG assistant</strong> over ChromaDB with LLaMA-3 via Groq, both served from Flask.</li>
+    </ul>
+  </div>
+
+</section>
+
+<section>
+  <h2>Experience &amp; Leadership</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">To-Let Globe &mdash; <span class="role">UI/UX Design Intern</span></span>
+      <span class="entry-meta">Oct 2025 &ndash; Jan 2026</span>
+    </div>
+    <ul>
+      <li>Designed the <strong>property listing page, filter system and enquiry form flow</strong> for a live rental marketplace, validated them as interactive prototypes, and worked directly with developers through implementation to resolve design issues at build time.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">Google Developer Groups, KIIT &mdash; <span class="role">UI/UX Designer</span></span>
+      <span class="entry-meta">Dec 2025 &ndash; Present</span>
+    </div>
+    <ul>
+      <li>Designed and delivered the chapter website interface, building high-fidelity Figma prototypes and a responsive component set with accessibility-driven navigation and contrast decisions.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">Coding Ninjas KIIT Chapter &mdash; <span class="role">Design &amp; Branding</span></span>
+      <span class="entry-meta">Aug 2025 &ndash; Present</span>
+    </div>
+    <ul>
+      <li>Led UI/UX for a Wordle-based web platform &mdash; landing page, auth flows, competitive leaderboard, and player progression &mdash; and produced event branding for hackathons and technical talks across the campus developer community.</li>
+    </ul>
+  </div>
+  <div class="entry also">
+    <ul>
+      <li><strong>Problem solving &amp; training:</strong> <strong>529 problems solved on CodeChef</strong> &middot; IQAC Summer Training Programme 2026, KIIT (May&ndash;Jul 2026) &middot; Apna College Sigma &mdash; DSA and full-stack web development.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>
